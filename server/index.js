@@ -25,20 +25,23 @@ const dropLegacyUsernameIndex = async () => {
     }
 };
 
-const startServer = async () => {
+const connectDB = async () => {
     try {
         await mongoose.connect(process.env.MONGO_URI);
         console.log('Connected to MongoDB');
         await dropLegacyUsernameIndex();
-
-        app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
-        });
     } catch (err) {
         console.error('Error connecting to MongoDB:', err);
         process.exit(1);
     }
 };
 
-startServer();
-module.exports = app; 
+connectDB();
+
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+}
+
+module.exports = app;

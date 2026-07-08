@@ -92,7 +92,7 @@ function Dashboard() {
   };
 
   return (
-    <div className="flex h-screen bg-slate-100 text-slate-800">
+    <div className="flex h-screen bg-slate-50 text-slate-800">
       {/* SIDEBAR: Boards List */}
       <aside className="w-64 bg-slate-900 text-white flex flex-col p-4">
         <h1 className="text-xl font-bold mb-6 tracking-wide">TaskFlow</h1>

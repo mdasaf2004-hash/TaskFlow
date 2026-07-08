@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import axios from 'axios';
+import API from '../api';
 
 function Login() {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -15,7 +15,7 @@ function Login() {
     e.preventDefault();
     try {
       setError('');
-      const res = await axios.post('http://localhost:5000/api/auth/login', formData);
+      const res = await API.post('/auth/login', formData);
       
       // Save the JWT token and basic user info to local storage
       localStorage.setItem('token', res.data.token);

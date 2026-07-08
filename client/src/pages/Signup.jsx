@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import axios from 'axios';
+import API from '../api';
 
 function Signup() {
   const [formData, setFormData] = useState({ name: '', email: '', password: '' });
@@ -16,7 +16,7 @@ function Signup() {
     try {
       setError('');
       // Make API call to our local backend server
-      await axios.post('http://localhost:5000/api/auth/signup', formData);
+      await API.post('/auth/signup', formData);
       navigate('/login'); // Redirect to login page on success
     } catch (err) {
       setError(err.response?.data?.message || 'Something went wrong during signup');
