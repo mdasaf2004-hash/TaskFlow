@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://taskflow-server.vercel.app/api/:path*"
+      "destination": "https://server-murex-mu-99.vercel.app/api/:path*"
     }
   ]
 }
