@@ -94,8 +94,8 @@ function Dashboard() {
   return (
     <div className="flex h-screen bg-slate-50 text-slate-800">
       {/* SIDEBAR: Boards List */}
-      <aside className="w-64 bg-slate-900 text-white flex flex-col p-4">
-        <h1 className="text-xl font-bold mb-6 tracking-wide">TaskFlow</h1>
+{/* Update your <aside> tag */}
+<aside className="hidden md:flex w-64 bg-slate-900 text-white flex-col p-4 shrink-0">        <h1 className="text-xl font-bold mb-6 tracking-wide">TaskFlow</h1>
         <p className="text-xs text-slate-400 mb-2">WELCOME, {user?.name?.toUpperCase()}</p>
         
         <form onSubmit={createBoard} className="mb-6 flex gap-1">
@@ -117,7 +117,7 @@ function Dashboard() {
       </aside>
 
       {/* MAIN KANBAN BOARD */}
-      <main className="flex-1 flex flex-col overflow-hidden">
+      <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <header className="bg-white border-b border-slate-200 p-4 flex items-center justify-between">
           <h2 className="text-lg font-bold">{activeBoard ? activeBoard.title : 'Select or Create a Board'}</h2>
           {activeBoard && (
@@ -129,8 +129,7 @@ function Dashboard() {
         </header>
 
         {/* Kanban Columns container */}
-<div className="flex-1 p-6 flex gap-4 overflow-x-auto items-start">
-  {loading ? (
+<div className="flex-1 p-4 md:p-6 flex gap-4 overflow-x-auto snap-x snap-mandatory items-start bg-slate-100">  {loading ? (
     <div className="flex-1 flex items-center justify-center h-64">
       <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
     </div>
@@ -141,8 +140,7 @@ function Dashboard() {
     </div>
   ) : (
     Object.entries(columns).map(([colName, colTasks]) => (
-      <div key={colName} className="w-80 bg-slate-200/60 rounded-xl p-4 flex flex-col max-h-full border border-slate-200">
-        <div className="flex justify-between items-center mb-3">
+<div key={colName} className="w-[85vw] sm:w-80 shrink-0 snap-center bg-slate-200/60 rounded-xl p-4 flex flex-col max-h-full border border-slate-200">        <div className="flex justify-between items-center mb-3">
           <span className="font-semibold text-sm tracking-wide text-slate-600 uppercase">{colName}</span>
           <span className="bg-slate-300 text-xs px-2 py-0.5 rounded-full font-medium">{colTasks.length}</span>
         </div>
