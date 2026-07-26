@@ -7,8 +7,8 @@ TaskFlow is a high-performance, responsive Trello-style Kanban board application
 
 ## 🔗 Live Deployments
 
-* **Frontend Application:** [https://taskflow-client.vercel.app](https://taskflow-client.vercel.app)
-* **Backend REST API:** [https://taskflow-backend-api.vercel.app](https://taskflow-backend-api.vercel.app)
+* **Frontend Application:** [https://client-beta-gilt.vercel.app](https://client-beta-gilt.vercel.app)
+* **Backend REST API:** [https://server-murex-mu-99.vercel.app](https://server-murex-mu-99.vercel.app)
 
 ---
 
